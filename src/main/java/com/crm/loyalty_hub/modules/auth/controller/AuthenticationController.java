@@ -52,7 +52,7 @@ public class AuthenticationController {
         httpResponse.addHeader(HttpHeaders.SET_COOKIE, refreshCookie.toString());
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("message","Sign In Successful");
-        response.put("data", authResponse);
+        response.put("data", authResponse.getSignInResponse());
         return ResponseEntity.ok(response);
     }
     @PostMapping("refresh-token")
