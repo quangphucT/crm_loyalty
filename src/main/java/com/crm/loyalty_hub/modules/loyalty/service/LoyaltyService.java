@@ -31,8 +31,8 @@ public class LoyaltyService {
     public void earnScore(Integer id, EarnRedeemScoreRequest earnScoreRequest) throws BadRequestException {
         Customer customer = customerRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new NotFoundException("Khách hàng không tồn tại"));
-        if (earnScoreRequest.getPoints() < 0) {
-            throw new BadRequestException("Điểm phải lớn hơn bằng 0");
+        if (earnScoreRequest.getPoints() <= 0) {
+            throw new BadRequestException("Điểm phải lớn hơn 0");
         }
         int newTotalPoints = customer.getTotalPoints() + earnScoreRequest.getPoints();
         customer.setTotalPoints(newTotalPoints);
@@ -52,11 +52,11 @@ public class LoyaltyService {
         Customer customer = customerRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new NotFoundException("Khách hàng không tồn tại"));
 
-        if(redeemScoreRequest.getPoints() < 0){
-            throw new BadRequestException("Điểm phải lớn hơn hoặc bằng 0");
+        if(redeemScoreRequest.getPoints() <= 0){
+            throw new BadRequestException("Điểm phải lớn hơn 0");
         }
         if (customer.getTotalPoints() < redeemScoreRequest.getPoints()) {
-            throw new BadRequestException("Không đủ điểm để trừ");
+            throw new BadRequestException("Không thể trừ điểm: số dư hiện tại là " + customer.getTotalPoints() + " điểm");
         }
 
         int newBalance = customer.getTotalPoints() - redeemScoreRequest.getPoints();
@@ -64,7 +64,7 @@ public class LoyaltyService {
 
         Point_History history = new Point_History();
         history.setCustomer(customer);
-        history.setChangeAmount(redeemScoreRequest.getPoints());
+        history.setChangeAmount(-redeemScoreRequest.getPoints());
         history.setReason(redeemScoreRequest.getReason());
         history.setCreatedAt(LocalDateTime.now());
         history.setUser(authenticationService.getCurrentAccount());

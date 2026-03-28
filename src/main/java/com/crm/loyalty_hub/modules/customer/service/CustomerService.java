@@ -99,6 +99,7 @@ public class CustomerService {
                 province != null && !province.isEmpty() ? province : null,
                 pageable);
         return customers.map(c -> new ActiveCustomersResponse(
+                c.getId(),
                 c.getCustomerCode(),
                 c.getFullName(),
                 c.getEmail(),

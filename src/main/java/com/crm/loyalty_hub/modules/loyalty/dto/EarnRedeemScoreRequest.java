@@ -13,8 +13,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class EarnRedeemScoreRequest {
-    @NotNull(message = "Điểm không được null", groups = NotNullGroup.class)
-    @Min(value = 0, message = "Điểm phải >= 0", groups = MinGroup.class)
+    @NotNull(message = "Điểm không được trống", groups = NotNullGroup.class)
     private Integer points;
     @NotBlank(message = "Lý do không được để trống", groups = ReasonGroup.class)
     private String reason;

@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ActiveCustomersResponse {
+    private Integer id;
     private String customerCode;
     private String fullName;
     private String email;
