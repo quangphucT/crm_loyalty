@@ -53,6 +53,7 @@ public class CustomerAPI {
         return ResponseEntity.ok(response);
 
     }
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("customers/{id}")
     public ResponseEntity updateCustomer(@PathVariable Integer id, @Validated(UpdateCustomerValidationOrder.class) @RequestBody UpdateCustomerRequest updateCustomerRequest){
             customerService.updateCustomer(id, updateCustomerRequest);
@@ -60,6 +61,7 @@ public class CustomerAPI {
             response.put("message", "Cập nhật thông tin khách hàng thành công");
             return  ResponseEntity.ok(response);
     }
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("customers/{id}")
     public ResponseEntity deleteCustomer(@PathVariable Integer id){
           customerService.deleteCustomer(id);

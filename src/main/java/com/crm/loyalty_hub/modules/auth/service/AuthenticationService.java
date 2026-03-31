@@ -1,10 +1,7 @@
 package com.crm.loyalty_hub.modules.auth.service;
 
 import com.crm.loyalty_hub.commo.exception.DuplicationException;
-import com.crm.loyalty_hub.modules.auth.dto.AuthResponse;
-import com.crm.loyalty_hub.modules.auth.dto.LoginRequest;
-import com.crm.loyalty_hub.modules.auth.dto.RegisterRequest;
-import com.crm.loyalty_hub.modules.auth.dto.SignInResponse;
+import com.crm.loyalty_hub.modules.auth.dto.*;
 import com.crm.loyalty_hub.modules.auth.entity.RefreshToken;
 import com.crm.loyalty_hub.modules.auth.entity.Role;
 import com.crm.loyalty_hub.modules.auth.entity.User;
@@ -66,12 +63,12 @@ public class AuthenticationService implements UserDetailsService {
             Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword()));
             User user = (User) authentication.getPrincipal();
             String accessToken = tokenService.generateAccessToken(user);
-            String refreshToken = tokenService.generateRefreshToken(user);
+            String refreshToken = tokenService.generateRefreshToken(user, loginRequest.getDeviceId());
+
             SignInResponse signInResponse = new SignInResponse();
             signInResponse.setUsername(user.getUsername());
             signInResponse.setRole(user.getRole().toString());
-
-            return new AuthResponse(signInResponse, accessToken, refreshToken);
+            return new AuthResponse(signInResponse, accessToken, refreshToken, loginRequest.getDeviceId() );
         } catch (BadCredentialsException e) {
             throw new EntityNotFoundException("Tên đăng nhập hoặc mật khẩu không đúng");
         } catch (Exception e) {
@@ -86,8 +83,8 @@ public class AuthenticationService implements UserDetailsService {
         response.put("accessToken", newAccessToken);
         return response;
     }
-    public void logoutOfSystem(String req) {
-        RefreshToken refreshTokenInDB = tokenService.verifyRefreshToken(req);
+    public void logoutOfSystem(LogoutRequest logoutRequest) {
+        RefreshToken refreshTokenInDB = tokenService.verifyRefreshToken(logoutRequest.getRefreshToken());
         refreshTokenInDB.setRevoked(true);
         refreshTokenRepository.save(refreshTokenInDB);
     }

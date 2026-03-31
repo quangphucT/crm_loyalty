@@ -14,10 +14,19 @@ public class CorsConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:3000"));
+
+        // Mỗi domain là 1 phần tử riêng
+        config.setAllowedOrigins(List.of(
+                "http://localhost:3000",
+                "https://crm-loyalty-fe-verw.vercel.app",
+                "http://192.168.0.102:3000",
+                "https://crm.singles"   // <--- thêm domain BE của bạn
+        ));
+
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         config.setAllowCredentials(true);
+
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
 

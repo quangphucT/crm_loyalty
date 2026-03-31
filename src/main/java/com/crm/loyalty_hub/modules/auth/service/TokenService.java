@@ -63,7 +63,7 @@ public class TokenService {
                 .compact();
                  return accessToken;
     }
-    public String generateRefreshToken(User user) {
+    public String generateRefreshToken(User user, UUID deviceId) {
         String refreshToken = Jwts.builder()
                 .subject(user.getId() + "")
                 .claim("role", user.getRole().name())
@@ -81,6 +81,7 @@ public class TokenService {
         entity.setCreatedAt(new Date());
         entity.setExpiredAt(new Date(System.currentTimeMillis() + refreshTokenExp));
         entity.setRevoked(false);
+        entity.setDeviceId(deviceId);
         entity.setDeviceInfo(getDeviceInfo());
         entity.setIpAddress( getClientIp() );
         refreshTokenRepository.save(entity);

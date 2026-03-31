@@ -9,6 +9,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 
+import java.util.UUID;
+
 @Data
 public class LoginRequest {
     @NotBlank(message = "Tên đăng nhập không được để trống", groups = UsernameNotBlankGroup.class)
@@ -20,4 +22,5 @@ public class LoginRequest {
             message = "Mật khẩu phải có ít nhất 6 ký tự, bao gồm ít nhất 1 chữ hoa, 1 số và 1 ký tự đặc biệt",groups = PasswordPatternGroup.class
     )
     private String password;
+    private UUID deviceId;
 }
